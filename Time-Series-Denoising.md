@@ -140,6 +140,7 @@ When enough labeled or synthetic data exists, learn a denoising function.
 
 ## 5. Task-Specific, Robust Inference Approaches
 When you are working with unknown/chaotic dynamics better to not consider denoising not as a pre-processing step but as a process to be baked into the modeling. Methods such as Bayesian probabilistic modeling assumes and accepts data “as-is” and tries to quantify the unknown parameters as a measure of uncertainty. Some of the methods that don’t assume clean data are:
+
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*sO3-CiJegUZcrTxAf5lzGg.png)
 
 # Final Words

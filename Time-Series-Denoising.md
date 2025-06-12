@@ -1,4 +1,5 @@
-# Why Denoising? Understanding Signal, Noise, and the Grey Zone in Between
+# Why Denoising? 
+## Understanding Signal, Noise, and the Grey Zone in Between
 In time series analysis, denoising is often framed as a pre-processing step — a way to “clean up” data before we model or interpret it. But what exactly is being cleaned? And what are we choosing to preserve or discard when we denoise?
 
 At its core, denoising is an epistemological act. It reflects the belief that behind every observed sequence lies a latent, more meaningful signal — and that this signal has been corrupted or obscured by noise. But noise is not always clearly defined. In practice, noise refers to variability that is:
@@ -41,17 +42,18 @@ When we don’t understand the generative process, we’re at risk of confusing 
 * What appears as unstructured “noise” might just be structure at another scale.
 * Coarse-graining hides micro-dynamics or nonlinear feedbacks.
 * Observational limitations (sensor resolution, temporal gaps) make deterministic processes look stochastic.
-So when we denoise, we must be aware:
 
-``Denoising can encode ignorance.
+So when we denoise, we must be aware: `Denoising can encode ignorance.`
 
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*cC5nvOIqMuYyY_JX0tosUg.png)
-Fig.1 — How cortical neurons, even when presented repeated stimuli, produce inconsistent spike patterns — often interpreted as noise. For example, an identical visual stimulus can yield vastly different spike timing across trials, which early studies treated as noise arising from intrinsic and network variability — Source: https://neuronaldynamics.epfl.ch/online/Ch7.S1.html?utm_source=chatgpt.com
+
+_Fig.1 — How cortical neurons, even when presented repeated stimuli, produce inconsistent spike patterns — often interpreted as noise. For example, an identical visual stimulus can yield vastly different spike timing across trials, which early studies treated as noise arising from intrinsic and network variability — Source: https://neuronaldynamics.epfl.ch/online/Ch7.S1.html?utm_source=chatgpt.com_
 
 In chaotic systems (like weather), tiny fluctuations may drive future divergence — erasing them reduces fidelity.
 
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*clzTA3lUqi8TuKpJBXdxmg.png)
-Fig. 2. — Weather scientists show how wrong characterisation of noise and uncertainty can result in a high standard error (red dots) when the goal is to characterize climatological features of extreme precipitation over a spatial domain. This because the traditional smoothing techniques will dampen local extremes (https://arxiv.org/pdf/1807.04177)
+
+_Fig. 2. — Weather scientists show how wrong characterisation of noise and uncertainty can result in a high standard error (red dots) when the goal is to characterize climatological features of extreme precipitation over a spatial domain. This because the traditional smoothing techniques will dampen local extremes (https://arxiv.org/pdf/1807.04177)_
 
 That’s why domain knowledge is essential. Without understanding the nature of the system, what we filter out may be what we most need to explain. In practice, this means:
 * Avoid over-aggressive filters to begin with
@@ -68,7 +70,7 @@ Intrinsic noise refers to randomness that originates within the system itself �
 * In time series or physics: Thermal fluctuations in a closed system; quantum noise in measurement
 * In ML/data: It might arise from irreducible variance — even perfect models can’t remove it
 
-``Key idea: Even if the environment is perfectly controlled, intrinsic randomness persists because it’s tied to the system’s fundamental micro-dynamics.
+> Key idea: Even if the environment is perfectly controlled, intrinsic randomness persists because it’s tied to the system’s fundamental micro-dynamics.
 
 ## Extrinsic Noise
 Extrinsic noise arises from factors external to the system, which vary from one environment, context, or trial to another.
@@ -76,7 +78,8 @@ Extrinsic noise arises from factors external to the system, which vary from one 
 * In biology: This could be differences in cell size, temperature, or environmental chemicals across experiments
 * In measurement: Instrument drift, sensor noise, transmission noise due to environmental interference
 * In machine learning: Label noise due to human error, changes in data acquisition, or domain shifts.
-``Key idea: Extrinsic noise is not due to the system’s internal variability, but due to outside influences or unmodeled inputs.
+
+> Key idea: Extrinsic noise is not due to the system’s internal variability, but due to outside influences or unmodeled inputs.
 
 # Why Does This Distinction Matter?
 1. Modeling Strategies Differ
@@ -105,34 +108,42 @@ Before choosing a technique, clarify:
 Used when we assume noise is extrinsic, additive, and high-frequency
 
 ![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*oyWz1qAGawktwwsofxeDGQ.png)
-Pros: Good when noise ≈ additive and signal is relatively smooth
-Cons: May erase sharp transitions, rare events
 
-2. Transform-Based Techniques
+> Pros: Good when noise ≈ additive and signal is relatively smooth
+
+> Cons: May erase sharp transitions, rare events
+
+## 2. Transform-Based Techniques
 These assume signal and noise occupy different bases or frequency bands:
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*jUksKMtL_C0cOT_usnycPQ.png)
 
+> Pros: Captures local structure & multiscale patterns
 
-Pros: Captures local structure & multiscale patterns
-Cons: Needs tuning; can be fragile to parameter choice
+> Cons: Needs tuning; can be fragile to parameter choice
 
-3. Model-Based (Mechanistic or Domain-Informed)
+## 3. Model-Based (Mechanistic or Domain-Informed)
 These incorporate physical or theoretical priors into the denoising process:
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*gmEOAv9oeJ2JRezA2lQSEw.png)
 
+> Pros: Ideal when structure of noise or signal is partially known
 
-Pros: Ideal when structure of noise or signal is partially known
-Cons: Not plug-and-play; needs domain expertise
+> Cons: Not plug-and-play; needs domain expertise
 
-4. Machine Learning-Based (Learned Denoising)
+## 4. Machine Learning-Based (Learned Denoising)
 When enough labeled or synthetic data exists, learn a denoising function.
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*jNEWPdlfXitl2ca81cVTnQ.png)
+
+> Pros: Learns complex noise structures
+
+> Cons: Needs lots of data or generative assumptions; black-box risk
 
 
-Pros: Learns complex noise structures
-Cons: Needs lots of data or generative assumptions; black-box risk
-
-5. Task-Specific, Robust Inference Approaches
+## 5. Task-Specific, Robust Inference Approaches
 When you are working with unknown/chaotic dynamics better to not consider denoising not as a pre-processing step but as a process to be baked into the modeling. Methods such as Bayesian probabilistic modeling assumes and accepts data “as-is” and tries to quantify the unknown parameters as a measure of uncertainty. Some of the methods that don’t assume clean data are:
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*sO3-CiJegUZcrTxAf5lzGg.png)
 
-
-Final Words
+# Final Words
 Denoising is not just preprocessing — it is a form of inference under uncertainty, and should always be tuned to the task, domain, and type of noise. In cases that we need to de-noise, below questions may guide us to make better choices of strategy:
 
+![](https://miro.medium.com/v2/resize:fit:720/format:webp/1*LexU62CaY0a1-XGsAenqjA.png)
+***
